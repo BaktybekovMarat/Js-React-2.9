@@ -1,6 +1,4 @@
-import '../App.css'
-
-export default function InputNewTodo(){
+export default function NewTaskForm(){
     return (
         <input
           className="new-todo"

@@ -1,13 +1,11 @@
-import "../App.css";
-
-export default function Filters() {
+export default function TasksFilters() {
   return (
     <ul className="filters">
       <li>
         <button className="selected">All</button>
       </li>
       <li>
-        <button>Active</button>
+        <button className="active">Active</button>
       </li>
       <li>
         <button>Completed</button>
