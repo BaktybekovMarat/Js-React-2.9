@@ -1,4 +1,4 @@
-import TasksFilters from "../TaskComponents2/TasksFilters";
+import TasksFilters from "./TasksFilters";
 export default function Footer() {
     return (
       <footer className="footer">
