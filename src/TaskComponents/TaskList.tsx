@@ -1,15 +1,35 @@
 import Task from "./Task.tsx";
-export default function TaskList() {
+import type TaskData from "../TaskData";
+
+interface TasksListProps {
+  tasks: TaskData[];
+  deleteTask: (id: number) => void;
+  toggleTask: (id: number) => void;
+  editTaskName: (id: number) => void;
+  saveTaskName: (id: number, newDescription: string) => void;
+}
+export default function TaskList({
+  tasks,
+  deleteTask,
+  toggleTask,
+  editTaskName,
+  saveTaskName,
+}: TasksListProps) {
   return (
     <ul className="todo-list">
-      <Task
-        status="completed"
-        description="Completed task"
-        created={new Date()}
-      />
-      <Task status="editing" description="Editing task" created={new Date()} />
-      <Task status="view" description="Active task" created={new Date()} />
-      <Task status="view" description="Active task" created={new Date()} />
+      {tasks.map((task) => (
+        <Task
+          key={task.id}
+          id={task.id}
+          description={task.description}
+          created={task.created}
+          status={task.status}
+          deleteTask={deleteTask}
+          toggleTask={toggleTask}
+          editTaskName={editTaskName}
+          saveTaskName={saveTaskName}
+        />
+      ))}
     </ul>
   );
 }
