@@ -1,10 +1,24 @@
 import TasksFilters from "./TasksFilters";
-export default function Footer() {
-    return (
-      <footer className="footer">
-        <span className="todo-count">1 items left</span>
-        <TasksFilters/>
-        <button className="clear-completed">Clear completed</button>
-      </footer> 
-    )
+import type { Filter } from "../TaskData";
+interface FilterProps {
+  filter: Filter;
+  setFilter: (newFilter: Filter) => void;
+  clearTasks: () => void;
+  counterActiveTasks: number;
+}
+export default function Footer({
+  filter,
+  setFilter,
+  clearTasks,
+  counterActiveTasks,
+}: FilterProps) {
+  return (
+    <footer className="footer">
+      <span className="todo-count">{counterActiveTasks} items left</span>
+      <TasksFilters filter={filter} setFilter={setFilter} />
+      <button className="clear-completed" onClick={() => clearTasks()}>
+        Clear completed
+      </button>
+    </footer>
+  );
 }

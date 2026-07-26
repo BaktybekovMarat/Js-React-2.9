@@ -45,9 +45,8 @@ export default function Task({
           className="edit"
           defaultValue={description}
           onKeyDown={(event) => {
-            if (event.key === "Enter") {
+            if (event.key === "Enter")
               saveTaskName(id, event.currentTarget.value);
-            }
           }}
         />
       )}

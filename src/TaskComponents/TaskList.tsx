@@ -1,5 +1,5 @@
 import Task from "./Task.tsx";
-import type TaskData from "../TaskData";
+import type { TaskData } from "../TaskData";
 
 interface TasksListProps {
   tasks: TaskData[];

@@ -3,34 +3,29 @@ import "./App.css";
 import TaskList from "./TaskComponents/TaskList";
 import NewTaskForm from "./TaskComponents/NewTaskFrom";
 import Footer from "./TaskComponents/Footer";
-import { useState } from "react";
-import type TaskData from "./TaskData";
+import { useEffect, useState } from "react";
+import type { TaskData, Filter } from "./TaskData";
+import { GetTasks } from "./TaskComponents/GetTasks";
 
 export default function App() {
-  const [tasks, setTasks] = useState<TaskData[]>([
-    {
-      id: 1,
-      description: "Completed Task",
-      created: new Date(),
-      status: "completed",
-    },
-    {
-      id: 2,
-      description: "Editing Task",
-      created: new Date(),
-      status: "editing",
-    },
-    {
-      id: 3,
-      description: "Active Task",
-      created: new Date(),
-      status: "active",
-    },
-  ]);
+  const [tasks, setTasks] = useState<TaskData[]>([]);
+
+  const counterActiveTasks = tasks.filter(
+    (task) => task.status === "active",
+  ).length;
+
+  useEffect(() => {
+    const loadTasks = async () => {
+      const data = await GetTasks();
+      setTasks(data);
+    };
+    loadTasks();
+  }, []);
 
   function deleteTask(id: number) {
     setTasks(tasks.filter((task) => task.id !== id));
   }
+
   function toggleTask(id: number) {
     setTasks(
       tasks.map((task) => {
@@ -59,13 +54,16 @@ export default function App() {
     );
   }
 
+  function clearTasks() {
+    setTasks(tasks.filter((task) => task.status !== "completed"));
+  }
+
   function saveTaskName(id: number, newDescription: string) {
     setTasks(
       tasks.map((task) => {
         if (task.id !== id) {
           return task;
         }
-
         return {
           ...task,
           description: newDescription,
@@ -74,6 +72,18 @@ export default function App() {
       }),
     );
   }
+
+  const [filter, setFilter] = useState<Filter>("all");
+  const visibleTasks = tasks.filter((task) => {
+    if (filter === "all") {
+      return true;
+    }
+    if (filter === "active") {
+      return task.status !== "completed";
+    }
+
+    return task.status === "completed";
+  });
 
   return (
     <>
@@ -84,13 +94,18 @@ export default function App() {
         </header>
         <section className="main">
           <TaskList
-            tasks={tasks}
+            tasks={visibleTasks}
             deleteTask={deleteTask}
             toggleTask={toggleTask}
             editTaskName={editTaskName}
             saveTaskName={saveTaskName}
           />
-          <Footer />
+          <Footer
+            filter={filter}
+            setFilter={setFilter}
+            clearTasks={clearTasks}
+            counterActiveTasks={counterActiveTasks}
+          />
         </section>
       </section>
     </>
