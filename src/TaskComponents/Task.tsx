@@ -2,11 +2,12 @@ interface Props {
   id: number;
   description: string;
   created: Date;
-  status: "completed" | "active" | "editing" | "view";
+  status: "completed" | "active" | "editing";
   deleteTask: (id: number) => void;
   toggleTask: (id: number) => void;
   editTaskName: (id: number) => void;
   saveTaskName: (id: number, newDescription: string) => void;
+
 }
 
 export default function Task({

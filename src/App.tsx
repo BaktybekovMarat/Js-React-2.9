@@ -85,12 +85,23 @@ export default function App() {
     return task.status === "completed";
   });
 
+  function addNewTask(description: string) {
+    const newTask: TaskData = {
+      id: Date.now(),
+      description,
+      created: new Date(),
+      status: "active",
+    };
+    const newTasks = [newTask, ...tasks];
+    setTasks(newTasks);
+  }
+
   return (
     <>
       <section className="todo-app">
         <header className="header">
           <h1>todos</h1>
-          <NewTaskForm />
+          <NewTaskForm addNewTask={addNewTask} />
         </header>
         <section className="main">
           <TaskList
