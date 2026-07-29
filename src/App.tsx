@@ -6,6 +6,8 @@ import Footer from "./TaskComponents/Footer";
 import { useEffect, useState } from "react";
 import type { TaskData, Filter } from "./TaskData";
 import { GetTasks } from "./TaskComponents/GetTasks";
+import { formatDistanceToNow } from "date-fns";
+import { ru } from "date-fns/locale";
 
 export default function App() {
   const [tasks, setTasks] = useState<TaskData[]>([]);
@@ -96,6 +98,12 @@ export default function App() {
     setTasks(newTasks);
   }
 
+  const createdPost = (date: Date) => {
+    return formatDistanceToNow(date, {
+      addSuffix: true,
+    });
+  };
+
   return (
     <>
       <section className="todo-app">
@@ -110,6 +118,7 @@ export default function App() {
             toggleTask={toggleTask}
             editTaskName={editTaskName}
             saveTaskName={saveTaskName}
+            createdPost={createdPost}
           />
           <Footer
             filter={filter}

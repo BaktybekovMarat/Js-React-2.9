@@ -7,6 +7,7 @@ interface TasksListProps {
   toggleTask: (id: number) => void;
   editTaskName: (id: number) => void;
   saveTaskName: (id: number, newDescription: string) => void;
+  createdPost: (date: Date) => string;
 }
 export default function TaskList({
   tasks,
@@ -14,6 +15,7 @@ export default function TaskList({
   toggleTask,
   editTaskName,
   saveTaskName,
+  createdPost,
 }: TasksListProps) {
   return (
     <ul className="todo-list">
@@ -28,6 +30,7 @@ export default function TaskList({
           toggleTask={toggleTask}
           editTaskName={editTaskName}
           saveTaskName={saveTaskName}
+          createdPost={createdPost}
         />
       ))}
     </ul>

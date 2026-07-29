@@ -7,17 +7,19 @@ interface Props {
   toggleTask: (id: number) => void;
   editTaskName: (id: number) => void;
   saveTaskName: (id: number, newDescription: string) => void;
-
+  createdPost: (date: Date) => string;
 }
 
 export default function Task({
+  id,
   description,
+  created,
   status,
   deleteTask,
-  id,
   toggleTask,
   editTaskName,
   saveTaskName,
+  createdPost,
 }: Props) {
   return (
     <li className={status}>
@@ -30,7 +32,7 @@ export default function Task({
         />
         <label>
           <span className="description">{description}</span>
-          <span className="created"></span>
+          <span className="created">{createdPost(created)}</span>
         </label>
         <button
           className="icon icon-edit"
