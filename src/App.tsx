@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import type { TaskData, Filter } from "./TaskData";
 import { GetTasks } from "./TaskComponents/GetTasks";
 import { formatDistanceToNow } from "date-fns";
-import { ru } from "date-fns/locale";
+
 
 export default function App() {
   const [tasks, setTasks] = useState<TaskData[]>([]);
