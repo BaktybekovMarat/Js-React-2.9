@@ -1,13 +1,11 @@
-import type { TaskData, ApiTask } from "../TaskData";
+import { type TaskData, type ApiTask } from "../TaskData";
 
-export async function GetTasks() {
+export async function getTasks(): Promise<TaskData[]> {
   const response = await fetch(`https://jsonplaceholder.typicode.com/todos`);
 
   if (!response.ok) {
-    console.error("Error happened" + response.status);
-    throw new Error("Cant find the data in this link");
+    throw new Error("Error happened:" + " " + response.status);
   }
-
   const getData: ApiTask[] = await response.json();
 
   return getData.map(

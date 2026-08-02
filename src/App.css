@@ -389,7 +389,22 @@ html .clear-completed:active {
 .filters li button.selected {
   border-color: rgba(175, 47, 47, 0.2);
 }
-
+.loading {
+  color: green;
+  font-size: 14px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.empty {
+  color: red;
+  font-size: 14px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 /*
 	Hack to remove background from Mobile Safari.
 	Can't use it globally since it destroys checkboxes in Firefox

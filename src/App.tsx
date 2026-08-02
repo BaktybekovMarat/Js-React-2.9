@@ -5,12 +5,12 @@ import NewTaskForm from "./TaskComponents/NewTaskFrom";
 import Footer from "./TaskComponents/Footer";
 import { useEffect, useState } from "react";
 import type { TaskData, Filter } from "./TaskData";
-import { GetTasks } from "./TaskComponents/GetTasks";
-import { formatDistanceToNow } from "date-fns";
-
+import { getTasks } from "./api/getTask";
 
 export default function App() {
   const [tasks, setTasks] = useState<TaskData[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const counterActiveTasks = tasks.filter(
     (task) => task.status === "active",
@@ -18,8 +18,15 @@ export default function App() {
 
   useEffect(() => {
     const loadTasks = async () => {
-      const data = await GetTasks();
-      setTasks(data);
+      try {
+        const data = await getTasks();
+        setTasks(data);
+      } catch (error) {
+        console.error("Error fetching tasks:", error);
+        setError("Failed to load tasks. Please try again later.");
+      } finally {
+        setIsLoading(false);
+      }
     };
     loadTasks();
   }, []);
@@ -98,12 +105,6 @@ export default function App() {
     setTasks(newTasks);
   }
 
-  const createdPost = (date: Date) => {
-    return formatDistanceToNow(date, {
-      addSuffix: true,
-    });
-  };
-
   return (
     <>
       <section className="todo-app">
@@ -112,14 +113,21 @@ export default function App() {
           <NewTaskForm addNewTask={addNewTask} />
         </header>
         <section className="main">
-          <TaskList
-            tasks={visibleTasks}
-            deleteTask={deleteTask}
-            toggleTask={toggleTask}
-            editTaskName={editTaskName}
-            saveTaskName={saveTaskName}
-            createdPost={createdPost}
-          />
+          {isLoading ? (
+            <p className="loading">Loading tasks...</p>
+          ) : error ? (
+            <p className="empty">{error}</p>
+          ) : visibleTasks.length === 0 ? (
+            <p className="empty">No tasks found.</p>
+          ) : (
+            <TaskList
+              tasks={visibleTasks}
+              deleteTask={deleteTask}
+              toggleTask={toggleTask}
+              editTaskName={editTaskName}
+              saveTaskName={saveTaskName}
+            />
+          )}
           <Footer
             filter={filter}
             setFilter={setFilter}

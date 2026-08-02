@@ -1,17 +1,17 @@
 import TasksFilters from "./TasksFilters";
 import type { Filter } from "../TaskData";
-interface FilterProps {
+interface FooterProps {
   filter: Filter;
   setFilter: (newFilter: Filter) => void;
   clearTasks: () => void;
-  counterActiveTasks: number;
+  counterActiveTasks?: number;
 }
 export default function Footer({
   filter,
   setFilter,
   clearTasks,
-  counterActiveTasks,
-}: FilterProps) {
+  counterActiveTasks = 0,
+}: FooterProps) {
   return (
     <footer className="footer">
       <span className="todo-count">{counterActiveTasks} items left</span>

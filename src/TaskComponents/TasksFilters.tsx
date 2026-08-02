@@ -1,9 +1,9 @@
 import type { Filter } from "../TaskData";
-interface FilterProps {
+interface TasksFiltersProps {
   filter: Filter;
   setFilter: (newFilter: Filter) => void;
 }
-export default function TasksFilters({ filter, setFilter }: FilterProps) {
+export default function TasksFilters({ filter, setFilter }: TasksFiltersProps) {
   return (
     <ul className="filters">
       <li>

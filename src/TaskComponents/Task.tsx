@@ -1,4 +1,6 @@
-interface Props {
+import { formatDistanceToNow } from "date-fns";
+
+interface TaskProps {
   id: number;
   description: string;
   created: Date;
@@ -7,7 +9,6 @@ interface Props {
   toggleTask: (id: number) => void;
   editTaskName: (id: number) => void;
   saveTaskName: (id: number, newDescription: string) => void;
-  createdPost: (date: Date) => string;
 }
 
 export default function Task({
@@ -19,8 +20,12 @@ export default function Task({
   toggleTask,
   editTaskName,
   saveTaskName,
-  createdPost,
-}: Props) {
+}: TaskProps) {
+  const createdPost = (createDate: Date) => {
+    return formatDistanceToNow(createDate, {
+      addSuffix: true,
+    });
+  };
   return (
     <li className={status}>
       <div className="view">
