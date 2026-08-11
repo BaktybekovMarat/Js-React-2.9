@@ -14,6 +14,7 @@ export default function NewTaskForm({ addNewTask }: NewTaskFormProps) {
             return;
           }
           addNewTask(event.currentTarget.value);
+          event.currentTarget.value = "";
         }
       }}
     />
