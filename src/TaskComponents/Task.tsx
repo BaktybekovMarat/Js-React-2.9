@@ -1,16 +1,14 @@
 import { formatDistanceToNow } from "date-fns";
-
+import { useState } from "react";
 interface TaskProps {
   id: number;
   description: string;
   created: Date;
-  status: "completed" | "active" | "editing";
+  status: "completed" | "active";
   deleteTask: (id: number) => void;
   toggleTask: (id: number) => void;
-  editTaskName: (id: number) => void;
   saveTaskName: (id: number, newDescription: string) => void;
 }
-
 export default function Task({
   id,
   description,
@@ -18,7 +16,6 @@ export default function Task({
   status,
   deleteTask,
   toggleTask,
-  editTaskName,
   saveTaskName,
 }: TaskProps) {
   const createdPost = (createDate: Date) => {
@@ -26,8 +23,11 @@ export default function Task({
       addSuffix: true,
     });
   };
+
+  const [isEditing, setIsEditing] = useState(false);
+
   return (
-    <li className={status}>
+    <li className={isEditing ? "editing" : status}>
       <div className="view">
         <input
           className="toggle"
@@ -41,20 +41,23 @@ export default function Task({
         </label>
         <button
           className="icon icon-edit"
-          onClick={() => editTaskName(id)}
+          onClick={() => setIsEditing(true)}
         ></button>
         <button
           className="icon icon-destroy"
           onClick={() => deleteTask(id)}
         ></button>
       </div>
-      {status === "editing" && (
+      {isEditing && (
         <input
+          autoFocus
           className="edit"
           defaultValue={description}
-          onKeyDown={(event) => {
-            if (event.key === "Enter")
-              saveTaskName(id, event.currentTarget.value);
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              saveTaskName(id, e.currentTarget.value);
+              setIsEditing(false);
+            }
           }}
         />
       )}

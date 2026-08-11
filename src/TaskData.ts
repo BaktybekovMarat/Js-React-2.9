@@ -2,7 +2,7 @@ export interface TaskData {
   id: number;
   description: string;
   created: Date;
-  status: "active" | "editing" | "completed";
+  status: "active" | "completed";
 }
 
 export interface ApiTask {

@@ -5,7 +5,6 @@ interface TasksListProps {
   tasks?: TaskData[];
   deleteTask: (id: number) => void;
   toggleTask: (id: number) => void;
-  editTaskName: (id: number) => void;
   saveTaskName: (id: number, newDescription: string) => void;
 }
 
@@ -13,7 +12,6 @@ export default function TaskList({
   tasks = [],
   deleteTask,
   toggleTask,
-  editTaskName,
   saveTaskName,
 }: TasksListProps) {
   return (
@@ -27,7 +25,6 @@ export default function TaskList({
           status={task.status}
           deleteTask={deleteTask}
           toggleTask={toggleTask}
-          editTaskName={editTaskName}
           saveTaskName={saveTaskName}
         />
       ))}

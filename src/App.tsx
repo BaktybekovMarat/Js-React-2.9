@@ -5,7 +5,7 @@ import NewTaskForm from "./TaskComponents/NewTaskFrom";
 import Footer from "./TaskComponents/Footer";
 import { useEffect, useState } from "react";
 import type { TaskData, Filter } from "./TaskData";
-import { getTasks } from "./api/getTask";
+import { getTasks } from "./api/getTasks";
 
 export default function App() {
   const [tasks, setTasks] = useState<TaskData[]>([]);
@@ -49,20 +49,6 @@ export default function App() {
     );
   }
 
-  function editTaskName(id: number) {
-    setTasks(
-      tasks.map((task) => {
-        if (task.id !== id) {
-          return task;
-        }
-        return {
-          ...task,
-          status: "editing",
-        };
-      }),
-    );
-  }
-
   function clearTasks() {
     setTasks(tasks.filter((task) => task.status !== "completed"));
   }
@@ -76,7 +62,7 @@ export default function App() {
         return {
           ...task,
           description: newDescription,
-          status: "active",
+          status : newDescription ? task.status : "active",
         };
       }),
     );
@@ -124,9 +110,7 @@ export default function App() {
               tasks={visibleTasks}
               deleteTask={deleteTask}
               toggleTask={toggleTask}
-              editTaskName={editTaskName}
-              saveTaskName={saveTaskName}
-            />
+              saveTaskName={saveTaskName}/>
           )}
           <Footer
             filter={filter}
