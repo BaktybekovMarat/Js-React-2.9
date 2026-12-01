@@ -1,8 +1,8 @@
 import { type TaskData, type Todo } from "../TaskData";
 
 export async function getTasks() {
-  // const response = await fetch(`https://jsonplaceholder.typicode.com/todos`);
-  const response = await fetch("http://localhost:3001/api/todos");
+  const API_URL = import.meta.env.VITE_API_URL;
+  const response = await fetch(`${API_URL}/todos`);
 
   if (!response.ok) {
     throw new Error("Error happened:" + " " + response.status);
