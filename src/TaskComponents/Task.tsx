@@ -1,13 +1,13 @@
 import { formatDistanceToNow } from "date-fns";
 import { useState } from "react";
 interface TaskProps {
-  id: number;
+  id: string;
   description: string;
   created: Date;
   status: "completed" | "active";
-  deleteTask: (id: number) => void;
-  toggleTask: (id: number) => void;
-  saveTaskName: (id: number, newDescription: string) => void;
+  deleteTask: (id: string) => void;
+  toggleTask: (id: string) => void;
+  saveTaskName: (id: string, newDescription: string) => void;
 }
 export default function Task({
   id,

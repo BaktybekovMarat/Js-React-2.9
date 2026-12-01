@@ -4,9 +4,9 @@ import type { TaskData } from "../TaskData";
 
 interface TasksListProps {
   tasks?: TaskData[];
-  deleteTask: (id: number) => void;
-  toggleTask: (id: number) => void;
-  saveTaskName: (id: number, newDescription: string) => void;
+  deleteTask: (id: string) => void;
+  toggleTask: (id: string) => void;
+  saveTaskName: (id: string, newDescription: string) => void;
 }
 
 export default function TaskList({

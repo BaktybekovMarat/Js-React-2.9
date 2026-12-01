@@ -1,5 +1,6 @@
-export interface TaskData {
-  id: number;
+
+export interface TaskData{
+  id: string;
   description: string;
   created: Date;
   status: "active" | "completed";
@@ -12,5 +13,14 @@ export interface ApiTask {
   completed: boolean;
 }
 
+
+ export interface Todo {
+  _id: string,
+  text: string;
+  completed: boolean;
+  priority: "low" | "medium" | "high";
+  createdAt: string;
+  updatedAt?: string;
+}
 
 export type Filter = "all" | "completed" | "active";
