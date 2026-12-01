@@ -4,11 +4,11 @@ import TaskList from "./TaskComponents/TaskList";
 import NewTaskForm from "./TaskComponents/NewTaskFrom";
 import Footer from "./TaskComponents/Footer";
 import { useEffect, useState } from "react";
-import type { TaskData, Filter, Todo } from "./TaskData";
-import { getTasks, getTodos } from "./api/getTasks";
+import type { TaskData, Filter } from "./TaskData";
+import { getTasks } from "./api/getTasks";
 
 export default function App() {
-  const [tasks, setTasks] = useState<Todo[]>([]);
+  const [tasks, setTasks] = useState<TaskData[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
@@ -32,13 +32,13 @@ export default function App() {
   }, []);
 
   function deleteTask(id: string) {
-    setTasks(tasks.filter((task) => task._id !== id));
+    setTasks(tasks.filter((task) => task.id !== id));
   }
 
   function toggleTask(id: string) {
     setTasks(
       tasks.map((task) => {
-        if (task._id !== id) {
+        if (task.id !== id) {
           return task;
         }
         return {
@@ -56,7 +56,7 @@ export default function App() {
   function saveTaskName(id: string, newDescription: string) {
     setTasks(
       tasks.map((task) => {
-        if (task._id !== id) {
+        if (task.id !== id) {
           return task;
         }
         return {
@@ -82,7 +82,7 @@ export default function App() {
 
   function addNewTask(description: string) {
     const newTask: TaskData = {
-      
+      id: String(Date.now()),
       description,
       created: new Date(),
       status: "active",
