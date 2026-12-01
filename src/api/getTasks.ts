@@ -2,6 +2,7 @@ import { type TaskData, type ApiTask } from "../TaskData";
 
 export async function getTasks(): Promise<TaskData[]> {
   const response = await fetch(`https://jsonplaceholder.typicode.com/todos`);
+  
 
   if (!response.ok) {
     throw new Error("Error happened:" + " " + response.status);

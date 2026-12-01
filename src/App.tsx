@@ -5,7 +5,7 @@ import NewTaskForm from "./TaskComponents/NewTaskFrom";
 import Footer from "./TaskComponents/Footer";
 import { useEffect, useState } from "react";
 import type { TaskData, Filter } from "./TaskData";
-import { getTasks } from "./api/getTasks";
+import { getTasks} from "./api/getTasks";
 
 export default function App() {
   const [tasks, setTasks] = useState<TaskData[]>([]);

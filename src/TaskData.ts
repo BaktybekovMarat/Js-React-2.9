@@ -12,4 +12,5 @@ export interface ApiTask {
   completed: boolean;
 }
 
+
 export type Filter = "all" | "completed" | "active";

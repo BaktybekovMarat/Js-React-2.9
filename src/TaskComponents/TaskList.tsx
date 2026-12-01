@@ -1,6 +1,7 @@
 import Task from "./Task.tsx";
 import type { TaskData } from "../TaskData";
 
+
 interface TasksListProps {
   tasks?: TaskData[];
   deleteTask: (id: number) => void;
@@ -16,7 +17,7 @@ export default function TaskList({
 }: TasksListProps) {
   return (
     <ul className="todo-list">
-      {tasks.map((task) => (
+      { tasks.map((task) => (
         <Task
           key={task.id}
           id={task.id}
