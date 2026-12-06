@@ -1,5 +1,5 @@
 import TasksFilters from "./TasksFilters";
-import type { Filter } from "../TaskData";
+import type { Filter } from "../taskTypes";
 interface FooterProps {
   filter: Filter;
   setFilter: (newFilter: Filter) => void;

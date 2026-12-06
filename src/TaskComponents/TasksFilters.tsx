@@ -1,4 +1,4 @@
-import type { Filter } from "../TaskData";
+import type { Filter } from "../taskTypes";
 interface TasksFiltersProps {
   filter: Filter;
   setFilter: (newFilter: Filter) => void;

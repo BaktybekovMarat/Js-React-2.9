@@ -4,13 +4,14 @@ import TaskList from "./TaskComponents/TaskList";
 import NewTaskForm from "./TaskComponents/NewTaskFrom";
 import Footer from "./TaskComponents/Footer";
 import { useEffect, useState } from "react";
-import type { TaskData, Filter } from "./TaskData";
+import type { TaskData, Filter } from "./taskTypes";
 import { getTasks } from "./api/getTasks";
 
 export default function App() {
   const [tasks, setTasks] = useState<TaskData[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const API_URL = import.meta.env.VITE_API_URL;
 
   const counterActiveTasks = tasks.filter(
     (task) => task.status === "active",
@@ -31,41 +32,74 @@ export default function App() {
     loadTasks();
   }, []);
 
-  function deleteTask(id: string) {
-    setTasks(tasks.filter((task) => task.id !== id));
+  async function refreshTasks() {
+    const data = await getTasks();
+    setTasks(data);
   }
 
-  function toggleTask(id: string) {
-    setTasks(
-      tasks.map((task) => {
-        if (task.id !== id) {
-          return task;
-        }
-        return {
-          ...task,
-          status: task.status === "completed" ? "active" : "completed",
-        };
-      }),
-    );
+  async function deleteTask(id: string): Promise<void> {
+    setError(null);
+    try {
+      const deleteTask = await fetch(`${API_URL}/todos/${id}`, {
+        method: "DELETE",
+      });
+      if (!deleteTask.ok) {
+        throw new Error(`Delete failed: ${deleteTask.status}`);
+      }
+      await refreshTasks();
+    } catch (error) {
+      console.error(`Failed to delete task ${error}`);
+      setError("Failed to delete task");
+    }
+  }
+
+  async function toggleTask(id: string, checked: boolean): Promise<void> {
+    setError(null);
+    try {
+      const checkTask = await fetch(`${API_URL}/todos/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ completed: checked }),
+      });
+      if (!checkTask.ok) {
+        throw new Error(`Check failed: ${checkTask.status}`);
+      }
+      await refreshTasks();
+    } catch (error) {
+      console.error(`Failed to check task ${error}`);
+      setError(`Failed to check taks`);
+    }
   }
 
   function clearTasks() {
     setTasks(tasks.filter((task) => task.status !== "completed"));
   }
 
-  function saveTaskName(id: string, newDescription: string) {
-    setTasks(
-      tasks.map((task) => {
-        if (task.id !== id) {
-          return task;
-        }
-        return {
-          ...task,
-          description: newDescription,
-          status: newDescription ? task.status : "active",
-        };
-      }),
-    );
+  async function saveTaskName(
+    id: string,
+    newDescription: string,
+  ): Promise<void> {
+    setError(null);
+    try {
+      const changeName = await fetch(`${API_URL}/todos/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          text: newDescription,
+        }),
+      });
+      if (!changeName.ok) {
+        throw new Error(`Change name failed ${changeName.status}`);
+      }
+      await refreshTasks();
+    } catch (error) {
+      console.error(`Failed to change task name: ${error}`);
+      setError(`Failed to update taks name`);
+    }
   }
 
   const [filter, setFilter] = useState<Filter>("all");
@@ -80,15 +114,30 @@ export default function App() {
     return task.status === "completed";
   });
 
-  function addNewTask(description: string) {
-    const newTask: TaskData = {
-      id: String(Date.now()),
-      description,
-      created: new Date(),
-      status: "active",
-    };
-    const newTasks = [newTask, ...tasks];
-    setTasks(newTasks);
+  async function addNewTask(
+    description: string,
+    priority: string,
+  ): Promise<void> {
+    setError(null);
+    try {
+      const createTask = await fetch(`${API_URL}/todos`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          text: description.trim(),
+          priority,
+        }),
+      });
+      if (!createTask.ok) {
+        throw new Error(`Create failed: ${createTask.status}`);
+      }
+      await refreshTasks();
+    } catch (error) {
+      console.error(`Failed to create task ${error}`);
+      setError(`Failed to create taks`);
+    }
   }
 
   return (

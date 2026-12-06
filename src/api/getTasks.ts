@@ -1,4 +1,4 @@
-import { type TaskData, type Todo } from "../TaskData";
+import { type TaskData, type Todo } from "../taskTypes";
 
 export async function getTasks() {
   const API_URL = import.meta.env.VITE_API_URL;
@@ -9,27 +9,13 @@ export async function getTasks() {
   }
   const getData = await response.json();
 
-  const tasks = getData.data.map(
+  return getData.data.map(
     (task: Todo): TaskData => ({
       id: task._id,
       description: task.text,
       created: new Date(task.createdAt),
+      priority: task.priority,
       status: task.completed ? "completed" : "active",
     }),
   );
-  return tasks;
-}
-
-export async function getTodos() {
-  const response = await fetch("http://localhost:3001/api/todos");
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch todos");
-  }
-
-  const result = await response.json();
-
-  const tasks = result.data;
-
-  return tasks;
 }
